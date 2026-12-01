@@ -4,5 +4,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jurusan extends Model
 {
-  protected $fillable = ['code', 'nama'];
+  protected $fillable = ['code', 'nama', 'jenjang', 'akreditasi', 'keterangan'];
 }

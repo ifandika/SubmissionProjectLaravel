@@ -42,17 +42,26 @@
         <th>No</th>
         <th>Kode</th>
         <th>Nama Jurusan</th>
+        <th>Jenjang</th>
+        <th>Akreditasi</th>
+        <th>Keterangan</th>
+        <th>Aksi</th>
       </tr>
     </thead>
     <tbody>
       @forelse ($jurusans as $jurusan)
-        <tr>
-          Modul Praktikum Laravel 13 | 7
-
-          <td>{{ $loop->iteration }}</td>
-          <td>{{ $jurusan->code }}</td>
-          <td>{{ $jurusan->nama }}</td>
-        </tr>
+            <tr>
+              <td>{{ $loop->iteration }}</td>
+              <td>{{ $jurusan->code }}</td>
+              <td>{{ $jurusan->nama }}</td>
+              <td>{{ $jurusan->jenjang }}</td>
+              <td>{{ $jurusan->akreditasi }}</td>
+              <td>{{ $jurusan->keterangan }}</td>
+              <td><a href="{{ route(
+                'jurusan.edit',
+                $jurusan->id) }}">Ubah</a>
+              </td>
+            </tr>
       @empty
         <tr>
           <td colspan="3">Belum ada data jurusan.</td>
