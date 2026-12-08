@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\PeminjamanController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JurusanController;
 
@@ -22,3 +23,13 @@ Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakul
 Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');
 Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');;
+
+Route::get('/fn', fn() => redirect('/inner'));
+Route::controller(PeminjamanController::class)->group(function() {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
+
